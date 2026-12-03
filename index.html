@@ -83,7 +83,11 @@ select{height:40px;border:1px solid var(--heritage);background:#fff;padding:0 10
 #tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--heritage);color:var(--ink);font-size:13px;padding:8px 10px;max-width:270px;display:none;z-index:9;line-height:1.4;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 #tip b{color:var(--heritage)}
 /* studies */
-.sbar{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end;padding:16px 20px;border-bottom:1px solid var(--line)}
+.sbar{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-start;padding:18px 20px 16px;border-bottom:1px solid var(--line)}
+.sbar label{line-height:20px}.sbar .yr>span:first-child{display:flex;align-items:baseline;gap:6px;height:20px;line-height:20px}.sbar .yr .out{font-size:16px;line-height:20px}
+.sbar .dual{height:38px}.sbar .dual input{top:12px}.sbar .track{top:17px}.sbar .ticks{margin-top:-6px}
+#sReset{align-self:flex-start;margin-top:23px;height:38px;line-height:38px}
+th .sa{font-size:11px;color:var(--ink3);margin-left:4px;white-space:nowrap}th .sa.on{color:var(--heritage)}
 .sbar label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600;color:var(--ink2)}
 .sbar select{width:220px}
 .seg{display:inline-flex;border:1px solid var(--heritage);height:38px}
@@ -160,14 +164,8 @@ footer .in{font-size:14px;color:var(--ink3);padding-top:12px;padding-bottom:18px
 @media(max-width:1000px){.mapcard{grid-template-columns:1fr}}
 </style>
 <style>
-/* embed version: no logo header, simple tab bar */
-.band{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
-.band .in{height:54px}
-nav{margin-left:auto}
-nav a{color:var(--heritage);font-size:17px;padding:0 22px;border-bottom:3px solid transparent}
-nav a.on{border-bottom-color:var(--heritage);font-weight:600}
-nav a:hover{background:var(--soft)}
-@media(max-width:600px){.band .in{height:auto;padding-top:0}nav{margin-top:0}}
+/* embed version: tabs removed; the website menu links to Map, Studies and FAQ */
+.band{display:none}
 </style>
 </head>
 <body>
@@ -214,7 +212,7 @@ nav a:hover{background:var(--soft)}
         <div class="dual"><div class="track"><i id="yFill"></i></div><input type="range" id="y0" step="1" aria-label="From year"><input type="range" id="y1" step="1" aria-label="To year"></div>
         <div class="ticks" id="yTicks"></div></div>
       <label>Year type<span class="seg" id="sYT"><button data-v="pub" class="on">Publication</button><button data-v="coll">Sample collection</button></span></label>
-      <button class="reset" id="sReset" style="align-self:center">Reset filters</button>
+      <button class="reset" id="sReset">Reset filters</button>
     </div>
     <p class="tinfo" id="tinfo"></p>
     <div class="tscroll"><table class="stack" id="tbl"></table></div>
@@ -227,7 +225,7 @@ nav a:hover{background:var(--soft)}
       <h2>Who made this and how to cite it</h2>
       <p>This dashboard summarizes and builds on published evidence on the quality of antimalarials and maternal, newborn and child health medicines in Africa. It is based on a systematic review and meta-analysis of 123 studies (36,069 samples, 34 countries) published from 2010 through 2025, by the BESAFE team at the Johns Hopkins Bloomberg School of Public Health.</p>
       <p><b>How to cite the data source:</b> Rusatira JC, Dorado Novoa M, Uwimana JB, et al. (2026). Nearly one in five essential medicines fail quality standards in Africa: A systematic review and meta-analysis of MNCH medicines and antimalarials. <i>PLOS Global Public Health</i> 6(9): e0006326. <a href="https://doi.org/10.1371/journal.pgph.0006326" target="_blank" rel="noopener">doi:10.1371/journal.pgph.0006326</a></p>
-      <p><b>If you use the country by therapeutic category estimates,</b> please also cite this dashboard: BESAFE Team. <i>Substandard and Falsified Medicines in Africa Dashboard.</i> Johns Hopkins Bloomberg School of Public Health; 2026. Available at: <a href="https://besafe-hopkins.github.io/sf-medicines-africa/" target="_blank" rel="noopener">https://nmiura73.github.io/besafe-2026/Africa.html</a>. Accessed [date].</p>
+      <p><b>If you use the country by therapeutic category estimates,</b> please also cite this dashboard: BESAFE Team. <i>Substandard and Falsified Medicines in Africa Dashboard.</i> Johns Hopkins Bloomberg School of Public Health; 2026. Available at: <a href="https://fakemedicinenomore.org/substandard-and-falsified-medicines-in-africa/" target="_top" rel="noopener">https://fakemedicinenomore.org/substandard-and-falsified-medicines-in-africa/</a>. Accessed [date].</p>
     </div>
     <div id="faq"></div>
   </div></section>
@@ -375,7 +373,7 @@ function renderTable(){
   const coll=s=>s.cest?`<span class="est" title="Not reported by the study. Estimated as publication year minus 3.">${s.c0} est.</span>`:(s.c0===s.c1?s.c0:`${s.c0}–${s.c1}`);
   const L=COLS.map(c=>c[1]),mob=matchMedia('(max-width:600px)').matches,all=r.length;if(mob)r=r.slice(0,LIM);
   $('more').innerHTML=mob&&all>LIM?`<button id="moreB">Show more studies (${nf(LIM)} of ${nf(all)} shown)</button>`:'';const mb=$('moreB');if(mb)mb.onclick=()=>{LIM+=25;renderTable()};
-  $('tbl').innerHTML=`<thead><tr>${COLS.map(c=>`<th class="${c[2]?'n':''}" data-k="${c[0]}" scope="col"${c[0]==='pct'?' title="This study&#39;s own result: substandard or falsified samples divided by samples tested. Not a pooled estimate."':''}>${c[1]}${sk===c[0]?(sd>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${r.map(s=>{const id=s.sid+'|'+s.country+'|'+s.cat,o=OPEN.has(id);
+  $('tbl').innerHTML=`<thead><tr>${COLS.map(c=>`<th class="${c[2]?'n':''}" data-k="${c[0]}" scope="col"${c[0]==='pct'?' title="This study&#39;s own result: substandard or falsified samples divided by samples tested. Not a pooled estimate."':''}>${c[1]}<span class="sa${sk===c[0]?' on':''}" aria-hidden="true">${sk===c[0]?(sd>0?'▲':'▼'):'↕'}</span></th>`).join('')}</tr></thead><tbody>${r.map(s=>{const id=s.sid+'|'+s.country+'|'+s.cat,o=OPEN.has(id);
    return `<tr class="st${o?' open':''}" data-id="${esc(id)}" tabindex="0"><td data-l="${L[0]}">${esc(s.author)}</td><td data-l="${L[1]}">${esc(s.country==='N/S'?'Not stated (Sub-Saharan Africa)':s.country)}</td><td data-l="${L[2]}">${esc(s.cat)}</td><td data-l="${L[3]}">${esc(s.drugs)}</td><td class="n" data-l="${L[4]}">${nf(s.sf)} of ${nf(s.n)}</td><td class="n" data-l="${L[5]}">${f1(s.pct)}%</td><td class="n" data-l="${L[6]}">${s.pub}</td><td class="n" data-l="${L[7]}">${coll(s)}</td><td class="n" data-l="${L[8]}">${s.medq??''}</td></tr>`+(o?`<tr class="nt"><td colspan="9">${esc(D.notes[s.sid+'|'+s.country]||'No notes recorded for this study.')}</td></tr>`:'')}).join('')}</tbody>`;
   document.querySelectorAll('#tbl th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sd=sk===k?-sd:1;sk=k;renderTable()});
   document.querySelectorAll('#tbl tr.st').forEach(tr=>{const t=()=>{const id=tr.dataset.id;OPEN.has(id)?OPEN.delete(id):OPEN.add(id);renderTable()};tr.onclick=t;tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
