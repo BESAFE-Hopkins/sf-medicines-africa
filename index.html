@@ -180,7 +180,9 @@ nav a.on::after{content:"";position:absolute;left:50%;bottom:-9px;transform:tran
 main.in{padding-top:0}
 /* open layout: white page, no outer boxes, wider spacing, aligned with the site banner */
 body{background:#fff}
-.in{max-width:none;padding-left:clamp(16px,7.4vw,140px);padding-right:clamp(16px,7.4vw,140px)}
+.in{max-width:none;padding-left:clamp(14px,3.7vw,70px);padding-right:clamp(14px,3.7vw,70px)}
+.band .in{padding-left:0;padding-right:0}
+.info,.est{cursor:pointer}
 nav{margin-bottom:40px}
 nav a{font-size:clamp(15px,1.45vw,21px);white-space:nowrap}
 @media(max-width:1000px){nav a .lg{display:none}}
@@ -470,6 +472,17 @@ function post(m){m.src='besafe-dash';try{parent.postMessage(m,'*')}catch(e){}}
 var last=0;function h(){var v=Math.ceil(document.documentElement.getBoundingClientRect().height);if(v!==last){last=v;post({h:v})}}
 new ResizeObserver(h).observe(document.body);window.addEventListener('load',h);setInterval(h,1000);
 window.addEventListener('hashchange',function(){setTimeout(function(){h();post({top:1})},50)});})();
+</script>
+<script>
+(function(){var tip=document.getElementById('tip');if(!tip)return;var cur=null;
+function src(el){if(el.hasAttribute('title')){el.setAttribute('data-tip',el.getAttribute('title'));el.removeAttribute('title')}return el.getAttribute('data-tip')}
+function show(el){var t=src(el);if(!t)return;cur=el;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;var x=Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8));var y=r.bottom+8;if(y+h>innerHeight-8&&r.top-h-8>0)y=r.top-h-8;tip.style.left=x+'px';tip.style.top=y+'px'}
+function hide(){cur=null;tip.style.display='none'}
+var SEL='.info,.est,th[title],th[data-tip]';
+document.addEventListener('mouseover',function(ev){var el=ev.target.closest&&ev.target.closest(SEL);if(el)show(el)});
+document.addEventListener('mouseout',function(ev){var el=ev.target.closest&&ev.target.closest(SEL);if(el&&!el.contains(ev.relatedTarget))hide()});
+document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.target.closest('.info,.est');if(el){ev.stopPropagation();show(el)}else if(!(ev.target.closest&&ev.target.closest('th')))hide()},true);
+addEventListener('scroll',hide,true);})();
 </script>
 </body>
 </html>
