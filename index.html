@@ -163,6 +163,7 @@ footer .in{font-size:14px;color:var(--ink3);padding-top:12px;padding-bottom:18px
 @media(max-width:600px){.tn dl{grid-template-columns:1fr}.fbar label{width:100%}}
 @media(max-width:1000px){.mapcard{grid-template-columns:1fr}}
 </style>
+<script>if(window.parent!==window)document.documentElement.classList.add('emb')</script>
 <style>
 /* embed version: tabs removed; the website menu links to Map, Studies and FAQ */
 .band{background:transparent;color:var(--ink);border:0}
@@ -175,9 +176,44 @@ nav a.on{background:var(--heritage);color:#fff}
 nav a.on:hover{background:var(--heritage)}
 nav a.on::after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:9px solid transparent;border-top-color:var(--heritage);border-bottom:0}
 @media(max-width:600px){nav{height:52px;margin-top:0}nav a{font-size:14px;gap:6px}nav a svg{width:15px;height:15px}nav a .lg{display:none}}
-/* title and notes are in the website banner */
 .head{display:none}
-main.in{padding-top:28px}
+main.in{padding-top:0}
+/* open layout: white page, no outer boxes, wider spacing, aligned with the site banner */
+body{background:#fff}
+.in{max-width:none;padding-left:clamp(16px,7.4vw,140px);padding-right:clamp(16px,7.4vw,140px)}
+nav{margin-bottom:40px}
+nav a{font-size:clamp(15px,1.45vw,21px);white-space:nowrap}
+@media(max-width:1000px){nav a .lg{display:none}}
+#p-map .card,#p-faq .card{background:transparent;border:0}
+.fbar{padding:0 0 28px;gap:16px 28px}
+.mapcard{margin-top:32px;grid-template-columns:56fr 44fr}
+.mapside{padding:0 36px 0 0}
+.panel{background:transparent;padding:0 0 0 36px}
+.sec{margin-top:24px!important;padding-top:18px!important}
+.defs{margin-top:48px}
+.tn{margin-top:56px;background:var(--soft);border:0;padding:28px 32px}
+footer{margin-top:64px}
+#p-faq .faqin{padding:0}
+.faqintro{padding:28px 32px!important;margin-bottom:24px!important}
+.faqintro p{max-width:none!important;font-size:18px!important;line-height:1.65}
+.faqintro h2{font-size:28px!important;margin-bottom:12px!important}
+details.fs{padding:20px 0}
+details.fs>summary{font-size:30px!important}
+details.fq{margin:0 0 0 4px!important;padding:16px 0;border-bottom:1px solid var(--line)}
+details.fs details.fq:last-child{border-bottom:0}
+details.fq summary{font-size:22px!important;font-weight:500;padding:0;line-height:1.35}
+details.fq p{font-size:18px!important;max-width:none!important;margin:12px 0 4px!important;line-height:1.65}
+@media(max-width:600px){details.fs>summary{font-size:24px!important}details.fq summary{font-size:19px!important}details.fq p{font-size:16.5px!important}}
+#p-studies .card{margin-top:0}
+select{-webkit-appearance:none;appearance:none;padding:0 42px 0 12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23002D72' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 16px center}
+/* text about 1.2x larger for readability */
+.mapside h2{font-size:19px}.mapside .note{font-size:16px;margin-bottom:8px}.legend{font-size:15.5px}
+.fbar label,.flab,.sbar label{font-size:15px}select{font-size:17px;height:46px}
+.sheet h2{font-size:46px}.ctx{font-size:16.5px}.hl{font-size:24px}.dl{font-size:17px}.src{font-size:14.5px}
+.sec h3{font-size:19px}.kp{font-size:17.5px}.kp li{margin:6px 0}.row{font-size:17px;grid-template-columns:150px minmax(0,1fr)}.rtxt{font-size:15.5px}
+.defs{font-size:17.5px}.tn h3{font-size:30px}.tn dt{font-size:18px}.tn dd{font-size:17.5px;line-height:1.6}.tn dl{grid-template-columns:200px minmax(0,1fr)}
+@media(max-width:1000px){.mapcard{grid-template-columns:1fr}.mapside{padding:0}.panel{padding:24px 0 0;margin-top:24px}.ticks span.cl{display:none}.mapside h2{white-space:normal;overflow:visible}}
+@media(max-width:600px){nav{margin-bottom:24px}.tn{padding:20px}}
 </style>
 </head>
 <body>
@@ -234,7 +270,7 @@ main.in{padding-top:28px}
 
   <section class="page" id="p-faq"><div class="card faqin">
     <div class="faqintro">
-      <h2>Who made this and how to cite it</h2>
+      <h2>Credits and citation</h2>
       <p>This dashboard summarizes and builds on published evidence on the quality of antimalarials and maternal, newborn and child health medicines in Africa. It is based on a systematic review and meta-analysis of 123 studies (36,069 samples, 34 countries) published from 2010 through 2025, by the BESAFE team at the Johns Hopkins Bloomberg School of Public Health.</p>
       <p><b>How to cite the data source:</b> Rusatira JC, Dorado Novoa M, Uwimana JB, et al. (2026). Nearly one in five essential medicines fail quality standards in Africa: A systematic review and meta-analysis of MNCH medicines and antimalarials. <i>PLOS Global Public Health</i> 6(9): e0006326. <a href="https://doi.org/10.1371/journal.pgph.0006326" target="_blank" rel="noopener">doi:10.1371/journal.pgph.0006326</a></p>
       <p><b>If you use the country by therapeutic category estimates,</b> please also cite this dashboard: BESAFE Team. <i>Substandard and Falsified Medicines in Africa Dashboard.</i> Johns Hopkins Bloomberg School of Public Health; 2026. Available at: <a href="https://fakemedicinenomore.org/substandard-and-falsified-medicines-in-africa/" target="_top" rel="noopener">https://fakemedicinenomore.org/substandard-and-falsified-medicines-in-africa/</a>. Accessed [date].</p>
